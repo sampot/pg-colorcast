@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="色票互轉：hex／rgb／oklch。純前端 Playgrounds SAM。" />
+    <title>色票互轉</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1>色票互轉</h1>
+        <p class="tagline">hex · rgb · oklch</p>
+      </header>
+      <p class="note">oklch 經 OKLab 近似轉換；顯示用，非 ICC 級色彩管理。</p>
+      <p id="status" class="status" role="status">待命</p>
+      <label class="field"><span>輸入</span>
+        <input id="input" type="text" spellcheck="false" autocomplete="off" placeholder="#0f766e 或 oklch(50% 0.1 180)" />
+      </label>
+      <label class="field"><span>取色器</span>
+        <input id="picker" type="color" value="#0f766e" />
+      </label>
+      <div id="swatch" class="swatch" aria-hidden="true"></div>
+      <div class="controls">
+        <button type="button" id="btn-clear" class="secondary">清空</button>
+      </div>
+      <label class="field"><span class="row-between"><span>Hex</span>
+        <button type="button" id="copy-hex" class="secondary compact">複製</button></span>
+        <input id="hex" type="text" readonly />
+      </label>
+      <label class="field"><span class="row-between"><span>RGB</span>
+        <button type="button" id="copy-rgb" class="secondary compact">複製</button></span>
+        <input id="rgb" type="text" readonly />
+      </label>
+      <label class="field"><span class="row-between"><span>oklch</span>
+        <button type="button" id="copy-oklch" class="secondary compact">複製</button></span>
+        <input id="oklch" type="text" readonly />
+      </label>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p class="hint">Playgrounds <a href="https://samkuo.me/playgrounds/">遊樂場</a> 開源小品。</p>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
